@@ -63,6 +63,7 @@ ExpSystemFlag : フラグの説明
 ## 使用タグ
 |タグ名|使用用途|
 |-|-|
+|GetExpID|IDを取得するプレイヤー1人に付与|
 |ExpEntity|ID取得済みのプレイヤーと保存用アマスタに付与|
 |WillGetID|ID未取得のアマスタに付与。取得後削除|
 |WillGetExp|経験値取得者に付与|
@@ -73,14 +74,9 @@ ExpSystemFlag : フラグの説明
 ## コマンド列
 #### 変更するコマンド列
 以下の列に変更が入っています。  
-- 初回ログイン時処理
 - ログイン時処理
 - 経験値取得処理
 - ジョブロード
-
-##### 初回ログイン時処理
-1. どのteamにも所属していないプレイヤーのExpSystemFlagを5に設定  
-[ID登録処理](#ID登録処理)を実行
 
 ##### ログイン時処理
 1. ExpEntityタグを持っていない(=IDを持っていない)プレイヤーのExpSystemFlagを5に設定  
@@ -114,15 +110,18 @@ haveJobタグを持ち、ArmorLevelが50未満で、ArmorExpToLevelが0以下の
 - ログイン時取得チェック処理 (-1920 12 -128)
 
 ##### ID登録処理
-ExpSystemFlagが5のプレイヤーのExpIDに#NextExpIDをコピー  
+ExpSystemFlagが5のプレイヤー1人にGetExpIDタグを付与  
+tag=GetExpIDのプレイヤーのExpIDに#NextExpIDをコピー  
 アマスタストレージを召喚 NBTデータなどは[こちら](#アマスタストレージのNBTデータ)  
 WillGetIDタグを持っているアマスタストレージのExpIDに#NextExpID  
 WillGetIDタグを削除  
 #NextExpIDに1加算  
 ID登録通知を表示  
-ExpSystemFlagが5のプレイヤーにExpEntityタグを付与  
-ExpSystemFlagが5のプレイヤーのExpSystemFlagを2に設定  
-[転職時にアマスタストレージへ色々コピーする処理](#転職時にアマスタストレージへ色々コピーする処理)を実行
+tag=GetExpIDのプレイヤーにExpEntityタグを付与  
+tag=GetExpIDのプレイヤーのExpSystemFlagを2に設定  
+[転職時にアマスタストレージへ色々コピーする処理](#転職時にアマスタストレージへ色々コピーする処理)を実行  
+GetExpIDタグを削除  
+ExpSystemFlagが5のプレイヤーがいれば、もう一度[同じ処理](# ID登録処理)を実行
 
 ##### 転職時にアマスタストレージへ色々コピーする処理
 <[ID同期処理システム](#ID同期処理システム)>を実行  
